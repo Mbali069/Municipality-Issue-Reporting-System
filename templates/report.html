@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <h2>Report Your Issue</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        
+        <!-- Issue Type Dropdown -->
+        <div class="form-group">
+            <label for="issue_type">Issue Type:</label>
+            <select name="issue_type" class="form-control" required>
+                <option value="water">Water</option>
+                <option value="electricity">Electricity</option>
+                <option value="pothole">Pothole</option>
+            </select>
+        </div>
+
+        <!-- Description Textarea -->
+        <div class="form-group">
+            <label for="description">Description:</label>
+            <textarea name="description" class="form-control" required></textarea>
+        </div>
+
+        <!-- Name Input -->
+        <div class="form-group">
+            <label for="name">Your Name:</label>
+            <input type="text" name="name" class="form-control" required>
+        </div>
+
+        <!-- Email Input -->
+        <div class="form-group">
+            <label for="email">Your Email:</label>
+            <input type="email" name="email" class="form-control" required>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary btn-lg">Submit</button>
+    </form>
+</div>
+{% endblock %}
